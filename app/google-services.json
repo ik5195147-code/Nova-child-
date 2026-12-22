@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "387880444610",
+    "project_id": "noba-292e4",
+    "storage_bucket": "noba-292e4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:387880444610:android:b3ad96f2761ead1a22d15b",
+        "android_client_info": {
+          "package_name": "com.novaguard.childapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDCaTeKBb01Lq7MTfXSb_PoeuSYtDADaL0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:387880444610:android:2c2aff2f6fd3fa5e22d15b",
+        "android_client_info": {
+          "package_name": "com.novaguard.controlpanel"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDCaTeKBb01Lq7MTfXSb_PoeuSYtDADaL0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
