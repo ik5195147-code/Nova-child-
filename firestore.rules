@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // A pairing is created by the parent app and claimed once by the child app.
+    match /pairings/{sessionId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+                    && request.resource.data.parentUid == request.auth.uid
+                    && request.resource.data.status == 'waiting';
+      allow update: if request.auth != null
+                    && resource.data.status == 'waiting'
+                    && request.resource.data.status == 'paired'
+                    && request.resource.data.childUid == request.auth.uid
+                    && request.resource.data.parentUid == resource.data.parentUid;
+      allow delete: if request.auth != null && resource.data.parentUid == request.auth.uid;
+    }
+
+    // Everything exchanged after pairing is readable and writable only by the two paired devices.
+    match /links/{sessionId}/{document=**} {
+      allow read, write: if request.auth != null
+        && exists(/databases/$(database)/documents/pairings/$(sessionId))
+        && (request.auth.uid == get(/databases/$(database)/documents/pairings/$(sessionId)).data.parentUid
+            || request.auth.uid == get(/databases/$(database)/documents/pairings/$(sessionId)).data.get('childUid', ''));
+    }
+  }
+}
