@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">NOVA GUARD Child</string>
+    <string name="accessibility_label">NOVA GUARD time limits</string>
+    <string name="accessibility_description">Lets NOVA GUARD notice which app is open so it can show a visible \"time is up\" screen when a limit set by your parent is reached. It does not read what is on your screen, passwords or messages.</string>
+</resources>
